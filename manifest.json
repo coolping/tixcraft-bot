@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Clicker CSP Bypass",
+  "version": "5.0",
+  "description": "拓元搶票神器 (強力過彈窗版)",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "搶票設定"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["intercept.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

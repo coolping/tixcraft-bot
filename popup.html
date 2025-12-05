@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 250px; padding: 10px; font-family: sans-serif; }
+    .container { display: flex; flex-direction: column; gap: 10px; }
+    label { font-size: 14px; font-weight: bold; cursor: pointer; }
+    input[type="text"] { padding: 5px; width: 90%; }
+    input[type="number"] { padding: 5px; width: 60px; text-align: center; }
+    button { padding: 8px; background-color: #4CAF50; color: white; border: none; cursor: pointer; border-radius: 4px; }
+    button:hover { background-color: #45a049; }
+    .status { font-size: 12px; color: #666; margin-top: 5px; text-align: center;}
+    .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+    .highlight-row { background: #e8f5e9; padding: 5px; border-radius: 4px; }
+    .refresh-row { background: #ffebee; padding: 5px; border-radius: 4px; border: 1px solid #ffcdd2; }
+    .price-row { background: #fff8e1; padding: 5px; border-radius: 4px; border: 1px solid #ffe082; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row">
+	  <label>🔥 V2.0</label>
+      <label>🔥 功能總開關：</label>
+      <input type="checkbox" id="enableToggle">
+    </div>
+
+    <div class="row refresh-row">
+      <label>🔄 沒票自動重整：</label>
+      <div style="display: flex; align-items: center; gap: 5px;">
+        <input type="number" id="refreshInterval" value="10" min="1">
+        <span style="font-size:12px">秒</span>
+        <input type="checkbox" id="autoRefresh">
+      </div>
+    </div>
+
+    <div class="row refresh-row">
+      <label>🧹 自動關閉彈窗：</label>
+      <input type="checkbox" id="autoClosePopup" checked>
+    </div>
+
+    <div class="row price-row">
+      <label>💰 預算上限：</label>
+      <input type="number" id="maxPrice" placeholder="無限制" step="100">
+    </div>
+
+    <div class="row highlight-row">
+      <label for="autoAgree">自動勾選「同意」：</label>
+      <input type="checkbox" id="autoAgree" checked>
+    </div>
+
+    <div class="row highlight-row">
+      <label for="ticketCount">🎫 預選張數：</label>
+      <input type="number" id="ticketCount" value="1" min="1" max="4">
+    </div>
+    
+    <div>
+      <label>目標文字 (如: 看台)：</label>
+      <input type="text" id="targetText" placeholder="輸入要點擊的文字">
+    </div>
+
+    <div class="row">
+      <label style="font-weight: normal; font-size: 12px;">模糊搜尋 (包含即點)：</label>
+      <input type="checkbox" id="partialMatch" checked>
+    </div>
+
+    <div class="row">
+      <label style="font-weight: normal; font-size: 12px; color: #d32f2f;">排除身障/輪椅區：</label>
+      <input type="checkbox" id="excludeDisabled" checked>
+    </div>
+
+    <button id="saveBtn">儲存設定</button>
+    <div class="status" id="statusMsg"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
